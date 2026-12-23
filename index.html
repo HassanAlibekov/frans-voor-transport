@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frans voor transport</title>
+<meta name="claude:search" content="Oefenapp in de stijl van Anki om Frans voor transport te leren: 1000 woorden en 400 zinnen, van Frans naar Nederlands en omgekeerd, met gespreide herhaling. Een aparte knop toont en overhoort alle vervoegingen van 196 Franse werkwoorden. De kaartjes zien eruit als Franse plaatsnaamborden op een blauwe achtergrond. Flashcards, woordenlijst, vervoegingstabellen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1626);--ink:light-dark(#14181f,#eef2f8);--soft:light-dark(#565e6b,#a9b5c7);--line:light-dark(#d5dae2,#2b3a54);--tint:light-dark(#eef3fa,#15233b);
+--road:light-dark(#1450a3,#0b2c60);--sign:light-dark(#fff,#f3f4f2);--red:#c8161d;--link:light-dark(#1450a3,#8dbbff);--ok:light-dark(#14733a,#6fd397);--bad:light-dark(#b3131a,#ff9a96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:32px;line-height:1.1;font-weight:800}h3{font-size:19px;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+input,select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;max-width:100%}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--road);margin:0}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding-inline:16px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-block:10px}
+h1{font-size:21px;font-weight:800;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{border:0;background:none;font-weight:600;padding:8px 12px}
+nav button[aria-current=page]{background:var(--road);color:#fff}
+/* oefenen */
+#study{background:var(--road);color:#fff;min-height:calc(100vh - 64px);padding-block:18px 40px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opts select,.opts button,.opts input[type=number]{background:#ffffff1f;border-color:#ffffff70;color:#fff}
+.opts option{color:#14181f;background:#fff}
+.opts label{display:flex;align-items:center;gap:8px}
+.opts select{flex:1 1 180px}.opts input[type=number]{width:76px}
+.counts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-block:16px 12px}.counts b{font-size:22px;font-weight:800}
+.sign{position:relative;z-index:1;background:var(--sign);color:#14181f;border:9px solid var(--red);border-radius:16px;outline:2px solid #fff;max-width:760px;margin:auto;padding:22px 20px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+@media(hover:none){#keys{display:none}}
+.posts{display:flex;justify-content:space-between;width:min(440px,60%);margin:auto;height:34px}.posts i{width:16px;background:linear-gradient(90deg,#dfe4ea,#8b95a3)}
+.lang{font-size:15px;color:#4c5563}
+.q{font-size:clamp(28px,6vw,48px);font-weight:800;line-height:1.12;overflow-wrap:break-word;max-width:100%}.q.zin{font-size:clamp(23px,4.4vw,34px)}
+.a{border-top:2px solid #14181f;padding-top:14px;width:100%}.a .q{color:#1450a3}
+.sign input{background:#fff;color:#14181f;border:2px solid #14181f;width:min(100%,520px);text-align:center;font-size:19px}
+.sign .snd{background:none;border-color:#9aa3b0;color:#14181f}
+.fb{font-size:17px}.fb.ok{color:#14733a}.fb.no{color:#b3131a}.fb s,.fb u{font-weight:600}
+.acts{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.acts button{min-height:60px;border:0;background:#fff;color:#14181f;font-weight:800;line-height:1.2;padding:8px 4px}
+.acts small{display:block;font-weight:400;font-size:14px}
+.acts .full{grid-column:1/-1;font-size:19px}.acts .again{background:var(--red);color:#fff}
+.under{max-width:760px;margin:14px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.under button{background:none;border-color:#ffffff70;color:#fff}.under button:disabled{opacity:.45;cursor:default}
+/* andere schermen */
+.page{padding-block:26px 60px}
+.page>*+*{margin-top:18px}
+.soft{color:var(--soft)}
+.seg{display:inline-flex;border:1px solid var(--road);border-radius:9px;overflow:hidden}.seg button{border:0;border-radius:0;font-weight:600}.seg [aria-pressed=true]{background:var(--road);color:#fff}
+.vb{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.pick input{width:100%}
+#vlist{max-height:70vh;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px}
+#vlist button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;line-height:1.25}
+#vlist small{display:block;color:var(--soft);font-size:14px}#vlist [aria-pressed=true]{background:var(--road);color:#fff}#vlist [aria-pressed=true] small{color:#fff}
+.vh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.grp{margin-top:26px;font-size:22px;font-weight:800;border-bottom:4px solid var(--road);padding-bottom:4px}
+.tns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:22px 28px;margin-top:14px}
+.tns p{font-size:14px;color:var(--soft);line-height:1.3;margin-bottom:6px}
+.tns div div{display:flex;gap:8px;padding:2px 0}.tns span{color:var(--soft);flex:none;min-width:74px}.tns b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;border:0;padding:0;margin-inline:0}.chips label{display:flex;gap:8px;align-items:center;min-height:36px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--link)}.chips{margin-bottom:14px}
+.drill{background:var(--road);border-radius:14px;padding:22px 14px}
+.drill .sign{min-height:240px}.drill .acts{margin-top:12px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}
+td:last-child,th:last-child{width:92px;padding-right:0}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}.big b{display:block;font-size:44px;line-height:1;font-weight:800;color:var(--link)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:2px 14px;padding:7px 0}.bar i{grid-column:1/-1;height:9px;background:var(--tint);border-radius:5px;overflow:hidden}.bar i:before{content:"";display:block;height:100%;width:var(--w);background:var(--road)}
+:root[data-theme=dark] .bar i:before{background:#5d9cf5}
+.bars{columns:2 320px;column-gap:40px}.bar{break-inside:avoid}.bar span:nth-child(2){text-align:right}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row input,.row select{flex:1 1 200px}
+@media(max-width:700px){.vb{grid-template-columns:minmax(0,1fr)}#vlist{max-height:190px}nav button{padding:8px 9px;font-size:16px}.sign{min-height:230px;padding:18px 12px}td,th{font-size:15px}}
+</style></head><body>
+<header><div class="wrap"><h1>Frans voor transport</h1><nav id="nav" aria-label="Onderdelen">
+<button data-v="woorden">Woorden</button><button data-v="zinnen">Zinnen</button><button data-v="vervoegingen">Vervoegingen</button><button data-v="lijst">Woordenlijst</button><button data-v="voortgang">Voortgang</button></nav></div></header>
+<main>
+<section id="study"><div class="wrap">
+<div class="opts">
+<select id="dir" aria-label="Richting"><option value="f">Frans → Nederlands</option><option value="n">Nederlands → Frans</option><option value="m">Beide richtingen</option></select>
+<select id="cat" aria-label="Thema"></select>
+<label><input type="checkbox" id="typ"> Antwoord typen</label>
+<label><input type="number" id="lim" min="0" max="200" step="5"> nieuw per dag</label>
+</div>
+<div class="counts" id="counts"></div>
+<div class="sign" id="card" aria-live="polite"></div><div class="posts" aria-hidden="true"><i></i><i></i></div>
+<div class="acts" id="acts"></div>
+<div class="under"><button id="undo">Vorige beoordeling ongedaan maken</button><span id="keys">Spatie of Enter toont het antwoord, 1 tot 4 beoordeelt.</span></div>
+</div></section>
+<section id="verbs" class="wrap page">
+<div class="vh"><h2>Vervoegingen</h2><div class="seg" id="vmode"><button data-m="see">Bekijken</button><button data-m="drill">Oefenen</button></div></div>
+<div id="see" class="vb"><div class="pick"><input type="search" id="vq" placeholder="Zoek een werkwoord" aria-label="Zoek een werkwoord"><div id="vlist"></div></div><div id="vtab"></div></div>
+<div id="drill">
+<div class="row"><select id="dverb" aria-label="Werkwoorden om te oefenen"></select></div>
+<details id="dtd"><summary>Tijden kiezen</summary><fieldset class="chips" id="dten" aria-label="Tijden om te oefenen"></fieldset></details>
+<div class="drill"><div class="sign" id="dcard" aria-live="polite"></div><div class="acts" id="dacts"></div></div></div>
+</section>
+<section id="list" class="wrap page"><h2>Woordenlijst</h2>
+<div class="row"><input type="search" id="lq" placeholder="Zoek in het Frans of Nederlands" aria-label="Zoek een woord"><select id="lcat" aria-label="Thema van de lijst"></select></div>
+<p class="soft" id="lcount"></p><table><thead><tr><th>Frans</th><th>Nederlands</th><th>Status</th></tr></thead><tbody id="lrows"></tbody></table><button id="lmore">Toon meer</button></section>
+<section id="prog" class="wrap page"><h2>Voortgang</h2><div class="big" id="big"></div><h3>Gekende woorden per thema</h3><div class="bars" id="bars"></div>
+<p class="soft">Een woord telt als gekend zodra de volgende herhaling minstens 7 dagen later valt, in één van beide richtingen.</p>
+<p class="soft" id="sync"></p><button id="reset">Alle voortgang wissen</button></section>
+</main>
+<script src="words.js"></script><script src="sentences.js"></script><script src="verbs.js"></script><script src="app.js"></script>
+</body></html>
